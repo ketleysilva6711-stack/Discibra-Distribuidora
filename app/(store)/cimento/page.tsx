@@ -186,7 +186,7 @@ async function fetchCimentoReviews() {
       .select("id, customer_name, rating, comment, created_at, customer_id, products(name)")
       .eq("approved", true)
       .order("created_at", { ascending: false })
-      .limit(60)
+      .limit(200)
 
     if (error || !data) return []
 
@@ -208,8 +208,16 @@ async function fetchCimentoReviews() {
     )
 
     // Prioriza avaliações de cimento no topo, complementa com as demais mais recentes.
-    // Limita a 30 para exibição com paginação de 6 em 6 no cliente.
-    return [...cimentoReviews, ...otherReviews].slice(0, 30).map((r) => ({
+    const merged = [...cimentoReviews, ...otherReviews]
+    // Deduplica por (customer_name, comment) mantendo a primeira ocorrência.
+    const seen = new Set<string>()
+    const deduped = merged.filter((r) => {
+      const key = `${(r.customer_name || "").trim().toLowerCase()}|${(r.comment || "").trim().toLowerCase()}`
+      if (seen.has(key)) return false
+      seen.add(key)
+      return true
+    })
+    return deduped.slice(0, 30).map((r) => ({
       id: r.id,
       customer_name: r.customer_name,
       rating: r.rating,

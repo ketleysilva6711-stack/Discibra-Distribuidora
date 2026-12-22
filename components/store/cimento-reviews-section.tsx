@@ -16,7 +16,7 @@ type Review = {
 function formatStars(rating: number) {
   const clamped = Math.min(5, Math.max(1, Math.round(rating)))
   const full = clamped
-  const half = 0
+  const half = false
   const empty = 5 - full
   return { full, half, empty }
 }
@@ -51,7 +51,6 @@ export default function CimentoReviewsSection({
     star,
     count: reviews.filter((r) => Math.min(5, Math.max(1, Math.round(r.rating))) === star).length,
   }))
-  const maxCount = Math.max(1, ...distribution.map((d) => d.count))
 
   const visible = sorted.slice(0, showCount)
   const hasMore = showCount < sorted.length
@@ -94,7 +93,6 @@ export default function CimentoReviewsSection({
                   {[...Array(headerStars.full)].map((_, i) => (
                     <Star key={i} className="h-5 w-5 fill-amber-500" />
                   ))}
-                  {headerStars.half && <Star className="h-5 w-5 fill-amber-500" />}
                   {[...Array(headerStars.empty)].map((_, i) => (
                     <Star key={i} className="h-5 w-5 text-[#E5E5E3]" />
                   ))}
@@ -169,7 +167,6 @@ export default function CimentoReviewsSection({
                         {[...Array(stars.full)].map((_, i) => (
                           <Star key={i} className="h-4 w-4 fill-amber-500" />
                         ))}
-                        {stars.half && <Star className="h-4 w-4 fill-amber-500" />}
                         {[...Array(stars.empty)].map((_, i) => (
                           <Star key={i} className="h-4 w-4 text-[#E5E5E3]" />
                         ))}
