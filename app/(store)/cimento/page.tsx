@@ -185,7 +185,7 @@ async function fetchCimentoReviews() {
       .from("reviews")
       .select("id, customer_name, rating, comment, created_at, customer_id, products(name)")
       .eq("approved", true)
-      .order("created_at", { ascending: false })
+      .order("id", { ascending: true })
       .limit(200)
 
     if (error || !data) return []
@@ -207,12 +207,12 @@ async function fetchCimentoReviews() {
         ),
     )
 
-    // Prioriza avaliações de cimento no topo, complementa com as demais mais recentes.
+    // Combina avaliações de cimento primeiro, depois as demais.
     const merged = [...cimentoReviews, ...otherReviews]
-    // Deduplica por (customer_name, comment) mantendo a primeira ocorrência.
+    // Deduplica por comentário normalizado, mantendo a primeira ocorrência.
     const seen = new Set<string>()
     const deduped = merged.filter((r) => {
-      const key = `${(r.customer_name || "").trim().toLowerCase()}|${(r.comment || "").trim().toLowerCase()}`
+      const key = (r.comment || "").trim().toLowerCase()
       if (seen.has(key)) return false
       seen.add(key)
       return true
