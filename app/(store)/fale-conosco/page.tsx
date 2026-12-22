@@ -23,7 +23,7 @@ export default function FaleConoscoPage() {
       <ul className="list-disc pl-5 space-y-2 text-muted-foreground">
         <li>Orçamentos com lista de materiais</li>
         <li>Prazos e disponibilidade de carga</li>
-        <li>Condições para CNPJ e grandes volumes</li>
+        <li>Condições para empresas e grandes volumes</li>
       </ul>
       <div className="not-prose flex flex-col sm:flex-row flex-wrap gap-3 pt-2">
         <WhatsAppCta

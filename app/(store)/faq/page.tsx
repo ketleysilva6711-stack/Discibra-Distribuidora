@@ -7,7 +7,7 @@ export const dynamic = "force-static"
 export const metadata: Metadata = {
   title: "Perguntas Frequentes — Atacado de Cimento, Entrega e Pagamento",
   description:
-    "Quantidade mínima para atacado (palete 40 sacos / carga 560–640 sacos), entrega com descarga, regiões atendidas, pagamento CNPJ e NF-e com laudo ABNT.",
+    "Quantidade mínima para atacado (palete 40 sacos / carga 560–640 sacos), entrega com descarga, regiões atendidas, pagamento faturado e NF-e com laudo ABNT.",
 }
 
 const FAQS = [
@@ -25,7 +25,7 @@ const FAQS = [
   },
   {
     q: "Quais as formas de pagamento para construtoras e empresas?",
-    a: "Boleto faturado para CNPJ após análise cadastral, PIX com desconto adicional e cartão corporativo. Primeira compra: PIX ou cartão; a partir da segunda, liberamos faturamento com vencimento programado.",
+    a: "Boleto faturado para empresas após análise cadastral, PIX com desconto adicional e cartão corporativo. Primeira compra: PIX ou cartão; a partir da segunda, liberamos faturamento com vencimento programado.",
   },
   {
     q: "Como emitir nota fiscal e laudo técnico ABNT?",
@@ -63,7 +63,7 @@ export default function FaqPage() {
         Perguntas frequentes
       </h1>
       <p className="mt-3 text-slate-500">
-        Tudo sobre atacado de cimento, entrega com descarga, pagamento para CNPJ e documentação ABNT.
+        Tudo sobre atacado de cimento, entrega com descarga, pagamento facilitado e documentação ABNT.
         Não achou sua dúvida? Chame no WhatsApp — respondemos em minutos.
       </p>
 

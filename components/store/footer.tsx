@@ -247,7 +247,7 @@ export default function StoreFooter() {
             © {currentYear} {SITE.legalName}. Todos os direitos reservados.
           </p>
           <div className="flex items-center gap-5 text-[10px] text-white/30 font-medium whitespace-nowrap">
-            <span>{SITE.razaoSocial} · CNPJ: {SITE.cnpj} · IE: {SITE.ie}</span>
+            <span>{SITE.razaoSocial}</span>
             <span>Rua Igarapava, 73 — Vila Albertina — Ribeirão Preto / SP</span>
           </div>
           <div className="flex items-center gap-5">

@@ -143,9 +143,6 @@ export default function OrcamentoPublicoClient({
                 DISCIBRA DISTRIBUIDORA DA CONSTRUÇÃO
               </p>
               <p className="text-sm font-medium text-slate-900 print:leading-tight">
-                CNPJ: 50.840.428/0001-90 | IE: Isento
-              </p>
-              <p className="text-sm font-medium text-slate-900">
                 Rua Igarapava, 73 — Vila Albertina — Ribeirão Preto / SP
               </p>
               <p className="text-sm font-medium text-slate-900">
