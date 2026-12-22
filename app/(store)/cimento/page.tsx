@@ -224,11 +224,7 @@ async function fetchCimentoReviews() {
 
 export default async function CimentoLandingPage() {
   const reviews = await fetchCimentoReviews()
-  const averageRating =
-    reviews.length > 0
-      ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
-      : 0
-  const jsonLd: any = {
+  const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: "Distribuidora de Cimento no Atacado — Direto da Fábrica",
@@ -249,13 +245,6 @@ export default async function CimentoLandingPage() {
         },
       })),
     },
-  }
-  if (reviews.length > 0) {
-    jsonLd.aggregateRating = {
-      "@type": "AggregateRating",
-      ratingValue: averageRating.toFixed(1),
-      reviewCount: reviews.length,
-    }
   }
 
   return (
