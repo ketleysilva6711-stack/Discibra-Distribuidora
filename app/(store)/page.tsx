@@ -167,7 +167,7 @@ export default async function HomePage() {
               </svg>
               <div className="whitespace-nowrap">
                 <p className="text-xs font-semibold text-[var(--ink)] leading-tight">Preço de Atacado</p>
-                <p className="text-[11px] text-[var(--ink-muted)] leading-tight">Sem exigência de CNPJ</p>
+                <p className="text-[11px] text-[var(--ink-muted)] leading-tight">Aberto a todos · PF e PJ</p>
               </div>
             </div>
             {/* 2 — Parcele 12× */}
@@ -319,8 +319,8 @@ export default async function HomePage() {
             </div>
             <div className="mt-8 pt-8 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
               <div>
-                <p className="text-[10px] font-mono tracking-wider text-white/50 uppercase">CNPJ</p>
-                <p className="mt-1 text-base font-black text-white whitespace-nowrap">{SITE.cnpj}</p>
+                <p className="text-[10px] font-mono tracking-wider text-white/50 uppercase">Razão Social</p>
+                <p className="mt-1 text-base font-black text-white whitespace-nowrap">{SITE.legalName}</p>
               </div>
               <div>
                 <p className="text-[10px] font-mono tracking-wider text-white/50 uppercase">Centro de Distribuição</p>

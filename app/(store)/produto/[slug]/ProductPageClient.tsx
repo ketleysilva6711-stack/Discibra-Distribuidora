@@ -543,7 +543,7 @@ export function ProductPageClient({ product: initialProduct }: { product: Produc
                     <span className="text-[10px] font-black uppercase tracking-widest text-slate-500">
                       Preço de Atacado
                     </span>
-                    <span className="text-sm font-bold text-slate-900">Sem exigência de CNPJ</span>
+                    <span className="text-sm font-bold text-slate-900">Aberto a todos · PF e PJ</span>
                   </div>
                   <div className="flex flex-col gap-1">
                     <span className="text-[10px] font-black uppercase tracking-widest text-slate-500">

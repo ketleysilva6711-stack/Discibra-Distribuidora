@@ -432,7 +432,7 @@ export default function AdminSiteSettingsPage() {
           <div className="grid gap-4 sm:grid-cols-3">
             <div>
               <label className="text-xs font-semibold uppercase text-emerald-700/80 mb-1.5 block">
-                Chave PIX (CNPJ / e-mail / telefone / aleatória)
+                Chave PIX (e-mail / telefone / chave aleatória)
               </label>
               <input
                 type="text"
@@ -440,7 +440,7 @@ export default function AdminSiteSettingsPage() {
                 onChange={(e) =>
                   setForm({ ...form, pix_chave_padrao: e.target.value })
                 }
-                placeholder="Ex: 50.840.428/0001-90"
+                placeholder="Ex: contato@discibradistribuidora.com"
                 className="w-full px-4 py-2.5 rounded-xl border border-emerald-200 bg-white text-slate-900 font-mono text-sm focus:outline-none focus:border-emerald-500"
               />
             </div>

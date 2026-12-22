@@ -1,9 +1,12 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { waLink, SITE } from "@/lib/site-config"
+import { createPublicClient } from "@/lib/supabase/public"
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon"
+import CimentoGuaranteesSection from "@/components/store/cimento-guarantees-section"
+import CimentoReviewsSection from "@/components/store/cimento-reviews-section"
 
-export const dynamic = "force-static"
+export const revalidate = 300
 
 export const metadata: Metadata = {
   title: "Distribuidora de Cimento no Atacado — Direto da Fábrica | Saco 50kg, Palete e Carga Fechada",
@@ -166,7 +169,7 @@ const FAQS = [
   },
   {
     q: "Quais as formas de pagamento para construtoras e empresas?",
-    a: "Boleto faturado para CNPJ após análise cadastral, PIX com desconto adicional e cartão corporativo. Primeira compra: PIX ou cartão; a partir da segunda, liberamos faturamento.",
+    a: "Boleto faturado para empresas após análise cadastral, PIX com desconto adicional e cartão. Primeira compra: PIX ou cartão; a partir da segunda, liberamos faturamento.",
   },
   {
     q: "Como emitir nota fiscal e laudo técnico ABNT?",
@@ -174,7 +177,53 @@ const FAQS = [
   },
 ]
 
-export default function CimentoLandingPage() {
+async function fetchCimentoReviews() {
+  const supabase = createPublicClient()
+
+  try {
+    const { data, error } = await supabase
+      .from("reviews")
+      .select("id, customer_name, rating, comment, created_at, customer_id, products(name)")
+      .eq("approved", true)
+      .order("created_at", { ascending: false })
+      .limit(60)
+
+    if (error || !data) return []
+
+    const cimentoReviews = data.filter(
+      (r) =>
+        r.products &&
+        typeof r.products === "object" &&
+        "name" in r.products &&
+        String((r.products as any).name || "").toLowerCase().includes("cimento"),
+    )
+    const otherReviews = data.filter(
+      (r) =>
+        !(
+          r.products &&
+          typeof r.products === "object" &&
+          "name" in r.products &&
+          String((r.products as any).name || "").toLowerCase().includes("cimento")
+        ),
+    )
+
+    // Prioriza avaliações de cimento no topo, complementa com as demais mais recentes.
+    // Limita a 30 para exibição com paginação de 6 em 6 no cliente.
+    return [...cimentoReviews, ...otherReviews].slice(0, 30).map((r) => ({
+      id: r.id,
+      customer_name: r.customer_name,
+      rating: r.rating,
+      comment: r.comment,
+      created_at: r.created_at,
+      verified: Boolean(r.customer_id),
+    }))
+  } catch {
+    return []
+  }
+}
+
+export default async function CimentoLandingPage() {
+  const reviews = await fetchCimentoReviews()
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -308,7 +357,7 @@ export default function CimentoLandingPage() {
                   "Frete incluso na rota",
                   "Descarga paletizada na obra",
                   "NF-e + Laudo ABNT",
-                  "PIX · Boleto · CNPJ",
+                  "PIX · Boleto · Cartão",
                 ].map((s) => (
                   <span
                     key={s}
@@ -413,7 +462,7 @@ export default function CimentoLandingPage() {
         <div className="mt-8 rounded-[4px] border border-[#E5E5E3] bg-[#FAFAF9] p-6 text-center sm:p-8">
           <p className="font-black text-[#111318] text-lg">Construtora, revenda ou obra de grande porte?</p>
           <p className="mt-1 text-sm text-[#6B7280]">
-            Conta corrente com faturamento no CNPJ · Condição exclusiva por rota e volume · Entrega programada semanal
+            Conta corrente com faturamento a prazo · Condição exclusiva por rota e volume · Entrega programada semanal
           </p>
           <a
             href={waLink("Olá! Sou construtora ou revenda e tenho interesse em abrir conta B2B na Discibra para compras recorrentes de cimento.")}
@@ -499,13 +548,17 @@ export default function CimentoLandingPage() {
         </div>
       </section>
 
+      {/* ── GARANTIAS & AVALIAÇÕES REAIS ── */}
+      <CimentoGuaranteesSection />
+      <CimentoReviewsSection reviews={reviews} />
+
       {/* ── CTA FINAL ── */}
       <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 sm:pb-20">
         <div className="rounded-[4px] bg-[#0A1628] p-8 text-center text-white sm:p-12">
           <h2 className="text-2xl font-black sm:text-4xl">Pronto para travar o preço da sua obra?</h2>
           <p className="mx-auto mt-3 max-w-xl text-white/65">
             Aproveite a Oferta Especial de Palete com R$ 10,00 OFF por saco enquanto durar o estoque.
-            Envie o CEP da obra e a quantidade — retornamos em minutos com frete, prazo e condição PIX/CNPJ.
+            Envie o CEP da obra e a quantidade — retornamos em minutos com frete, prazo e condição PIX ou faturamento.
           </p>
           <a
             href={waLink(WHATSAPP_MAIN)}

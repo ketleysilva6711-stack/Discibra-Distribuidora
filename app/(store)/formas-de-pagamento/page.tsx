@@ -32,7 +32,7 @@ export default function FormasPagamentoPage() {
       <ul className="list-disc pl-5 space-y-2 text-muted-foreground">
         <li>PIX e transferência bancária</li>
         <li>Cartão, quando disponível para a operação</li>
-        <li>Condições especiais para CNPJ e prazos negociados</li>
+        <li>Condições especiais para empresas e prazos negociados</li>
       </ul>
       <p>
         Para valores, limites e parcelamento, solicite uma proposta pelo WhatsApp ou pelo e-mail oficial com a lista

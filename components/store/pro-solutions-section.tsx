@@ -17,7 +17,7 @@ export default function ProSolutionsSection() {
     },
     {
       icon: Building2,
-      title: "Faturamento Direto no CNPJ",
+      title: "Faturamento Direto para Empresas",
       desc: "Condições exclusivas para construtoras, empreiteiros e lojistas com emissão de NF e boleto a prazo.",
     },
     {
